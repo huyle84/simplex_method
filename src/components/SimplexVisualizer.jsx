@@ -362,7 +362,7 @@ const SimplexVisualizer = () => {
         </div>
 
         <div className="form-group">
-          <label>Các Ràng buộc (<InlineMath math="\\le" />)</label>
+          <label>Các Ràng buộc (<InlineMath math={"\\le"} />)</label>
           {constraints.map((c, i) => (
             <div key={i} style={{ display: 'flex', gap: '1rem', alignItems: 'center', marginBottom: '0.75rem', flexWrap: 'wrap' }}>
               {c.coeffs.map((coeff, j) => (
@@ -450,7 +450,7 @@ const SimplexVisualizer = () => {
                     <th key={i}><InlineMath math={col} /></th>
                   ))}
                   <th style={{ backgroundColor: 'rgba(56, 189, 248, 0.1)', borderLeft: '2px solid rgba(255,255,255,0.2)' }}>
-                    <InlineMath math="\\theta" /> (Tỉ lệ)
+                    <InlineMath math={"\\theta"} /> (Tỉ lệ)
                   </th>
                 </tr>
               </thead>
