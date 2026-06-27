@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect } from 'react';
 import { InlineMath } from 'react-katex';
 import { motion } from 'framer-motion';
 import { Volume2, VolumeX, Plus, Minus } from 'lucide-react';
@@ -7,6 +7,10 @@ const cardVariants = {
   hidden: { opacity: 0, y: 20 },
   visible: { opacity: 1, y: 0, transition: { duration: 0.5 } }
 };
+
+// KaTeX strings as JS constants to avoid JSX escaping issues
+const K_THETA = "\\theta";
+const K_LE = "\\le";
 
 const SimplexVisualizer = () => {
   const [numVars, setNumVars] = useState(2);
@@ -72,7 +76,7 @@ const SimplexVisualizer = () => {
 
   const speak = (text) => {
     if (!soundEnabled || !('speechSynthesis' in window)) return;
-    window.speechSynthesis.cancel(); // Stop current speech
+    window.speechSynthesis.cancel();
     const utterance = new SpeechSynthesisUtterance(text);
     
     // Try to find a Vietnamese voice
@@ -98,7 +102,7 @@ const SimplexVisualizer = () => {
       
       for (let i = 0; i < numVars; i++) colHeaders.push(`x_{${i+1}}`);
       for (let i = 0; i < numConstraints; i++) colHeaders.push(`s_{${i+1}}`);
-      colHeaders.push('RHS');
+      colHeaders.push('\\text{RHS}');
 
       // Constraint rows
       for (let i = 0; i < numConstraints; i++) {
@@ -120,9 +124,9 @@ const SimplexVisualizer = () => {
         objRow.push(-(parseFloat(objCoeffs[j]) || 0));
       }
       for (let j = 0; j < numConstraints; j++) objRow.push(0);
-      objRow.push(0); // initial Z
+      objRow.push(0);
       matrix.push(objRow);
-      rowHeaders.push('Obj');
+      rowHeaders.push('\\text{Obj}');
 
       const initialTableau = {
         matrix,
@@ -130,7 +134,7 @@ const SimplexVisualizer = () => {
         colHeaders,
         enteringCol: -1,
         leavingRow: -1,
-        thetas: Array(numConstraints).fill(null), // Ratio array
+        thetas: Array(numConstraints).fill(null),
         isOptimal: false,
         isUnbounded: false,
         message: "Bảng đơn hình khởi tạo. Hãy kiểm tra điều kiện tối ưu ở hàng mục tiêu."
@@ -182,7 +186,7 @@ const SimplexVisualizer = () => {
       if (val > 1e-9) {
         const rhs = matrix[i][numCols - 1];
         const theta = rhs / val;
-        tableau.thetas[i] = { rhs, val, theta }; // For rendering
+        tableau.thetas[i] = { rhs, val, theta };
         
         if (theta < minTheta) {
           minTheta = theta;
@@ -199,9 +203,8 @@ const SimplexVisualizer = () => {
 
     tableau.leavingRow = leavingRow;
     
-    // Clean string for speech (remove latex syntax for readable text)
-    const entName = colHeaders[enteringCol].replace(/[{}_]/g, '');
-    const leavName = rowHeaders[leavingRow].replace(/[{}_]/g, '');
+    const entName = colHeaders[enteringCol].replace(/[{}_\\]/g, '').replace('text', '');
+    const leavName = rowHeaders[leavingRow].replace(/[{}_\\]/g, '').replace('text', '');
     tableau.message = `Chọn cột ${entName} làm biến vào vì có giá trị âm nhất. Tính các tỉ lệ và chọn hàng ${leavName} làm biến ra vì có tỉ lệ dương nhỏ nhất.`;
   };
 
@@ -215,18 +218,13 @@ const SimplexVisualizer = () => {
     const numRows = matrix.length;
     const numCols = matrix[0].length;
 
-    // Pivot element
     const pivot = matrix[leavingRow][enteringCol];
-
-    // Update row header
     rowHeaders[leavingRow] = colHeaders[enteringCol];
 
-    // Divide leaving row by pivot
     for (let j = 0; j < numCols; j++) {
       matrix[leavingRow][j] /= pivot;
     }
 
-    // Eliminate other rows
     for (let i = 0; i < numRows; i++) {
       if (i !== leavingRow) {
         const factor = matrix[i][enteringCol];
@@ -237,7 +235,6 @@ const SimplexVisualizer = () => {
       }
     }
 
-    // Reset pivot selections
     nextTab.enteringCol = -1;
     nextTab.leavingRow = -1;
     
@@ -285,9 +282,8 @@ const SimplexVisualizer = () => {
   const jumpToStep = (step) => {
     setCurrentStep(step);
     speak(tableaus[step].message);
-  }
+  };
 
-  // Run on mount
   useEffect(() => {
     initializeTableau();
   // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -362,7 +358,7 @@ const SimplexVisualizer = () => {
         </div>
 
         <div className="form-group">
-          <label>Các Ràng buộc (<InlineMath math={"\\le"} />)</label>
+          <label>Các Ràng buộc (<InlineMath math={K_LE} />)</label>
           {constraints.map((c, i) => (
             <div key={i} style={{ display: 'flex', gap: '1rem', alignItems: 'center', marginBottom: '0.75rem', flexWrap: 'wrap' }}>
               {c.coeffs.map((coeff, j) => (
@@ -390,7 +386,7 @@ const SimplexVisualizer = () => {
           ))}
         </div>
 
-        <button className="btn" onClick={initializeTableau}>Khởi tạo Bảng & Bắt đầu giải</button>
+        <button className="btn" onClick={initializeTableau}>Khởi tạo Bảng &amp; Bắt đầu giải</button>
       </div>
 
       {currentT && (
@@ -438,7 +434,7 @@ const SimplexVisualizer = () => {
           </div>
 
           <div className="highlight-box">
-            <p style={{ margin: 0 }}><strong>💡 Trạng thái: </strong> {currentT.message}</p>
+            <p style={{ margin: 0 }}><strong>{'💡'} Trạng thái: </strong> {currentT.message}</p>
           </div>
 
           <div className="simplex-table-wrapper">
@@ -450,7 +446,7 @@ const SimplexVisualizer = () => {
                     <th key={i}><InlineMath math={col} /></th>
                   ))}
                   <th style={{ backgroundColor: 'rgba(56, 189, 248, 0.1)', borderLeft: '2px solid rgba(255,255,255,0.2)' }}>
-                    <InlineMath math={"\\theta"} /> (Tỉ lệ)
+                    <InlineMath math={K_THETA} /> (Tỉ lệ)
                   </th>
                 </tr>
               </thead>
@@ -464,7 +460,7 @@ const SimplexVisualizer = () => {
                       key={i} 
                       className={`${isObjRow ? 'obj-row' : ''} ${i === currentT.leavingRow ? 'leaving-row' : ''}`}
                     >
-                      <td><strong>{isObjRow ? 'Obj' : <InlineMath math={currentT.rowHeaders[i]} />}</strong></td>
+                      <td><strong><InlineMath math={currentT.rowHeaders[i]} /></strong></td>
                       {row.map((val, j) => {
                         const isPivotCol = j === currentT.enteringCol;
                         const isPivot = isPivotCol && i === currentT.leavingRow;
