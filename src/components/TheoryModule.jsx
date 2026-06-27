@@ -119,7 +119,7 @@ const TheoryModule = () => {
           <li><strong>Hàng mục tiêu (Objective row):</strong> Các hệ số hàm mục tiêu đảo dấu + giá trị hiện tại.</li>
           <li><strong>Kiểm tra tối ưu:</strong> Nếu tất cả phần tử hàng mục tiêu <InlineMath math="\ge 0 \Rightarrow" /> tối ưu.</li>
           <li><strong>Biến vào (Entering variable):</strong> Chọn cột có giá trị âm nhất trong hàng mục tiêu.</li>
-          <li><strong>Tỉ lệ <InlineMath math="\theta" />:</strong> Tính <InlineMath math="\theta = \frac{\text{RHS}}{\text{Phần tử dương cột pivot}}" />, chọn hàng min <InlineMath math="\theta \Rightarrow" /> <strong>biến ra</strong>.</li>
+          <li><strong>Tỉ lệ <InlineMath math="\theta" />:</strong> Tính <InlineMath math="\theta =" /> RHS / (Phần tử dương cột pivot), chọn hàng min <InlineMath math="\theta \Rightarrow" /> <strong>biến ra</strong>.</li>
         </ul>
       </motion.div>
 
@@ -130,7 +130,7 @@ const TheoryModule = () => {
             <li><strong>Bước 0 – Khởi tạo:</strong> Đưa bài toán về dạng chuẩn, lập bảng đơn hình ban đầu.</li>
             <li><strong>Bước 1 – Kiểm tra tối ưu:</strong> Nếu tất cả phần tử hàng mục tiêu <InlineMath math="\ge 0 \Rightarrow" /> <strong>DỪNG</strong> (tối ưu).</li>
             <li><strong>Bước 2 – Tìm biến vào:</strong> Chọn cột có phần tử âm nhất trong hàng mục tiêu (cột pivot).</li>
-            <li><strong>Bước 3 – Tìm biến ra:</strong> Tính tỉ lệ <InlineMath math="\theta_i = \text{RHS}_i / (\text{phần tử dương cột pivot})" />. Chọn hàng có <InlineMath math="\theta" /> nhỏ nhất (hàng pivot). Nếu không có phần tử dương <InlineMath math="\Rightarrow" /> bài toán <strong>không bị chặn</strong>.</li>
+            <li><strong>Bước 3 – Tìm biến ra:</strong> Tính tỉ lệ <InlineMath math="\theta_i = \text{RHS}_i /" /> (phần tử dương cột pivot). Chọn hàng có <InlineMath math="\theta" /> nhỏ nhất (hàng pivot). Nếu không có phần tử dương <InlineMath math="\Rightarrow" /> bài toán <strong>không bị chặn</strong>.</li>
             <li><strong>Bước 4 – Lập bảng mới (Pivoting):</strong>
               <ul>
                 <li>Chia hàng pivot cho phần tử pivot.</li>

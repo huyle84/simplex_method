@@ -74,7 +74,16 @@ const SimplexVisualizer = () => {
     if (!soundEnabled || !('speechSynthesis' in window)) return;
     window.speechSynthesis.cancel(); // Stop current speech
     const utterance = new SpeechSynthesisUtterance(text);
-    utterance.lang = 'vi-VN'; // Vietnamese voice
+    
+    // Try to find a Vietnamese voice
+    const voices = window.speechSynthesis.getVoices();
+    const viVoice = voices.find(v => v.lang.includes('vi'));
+    if (viVoice) {
+      utterance.voice = viVoice;
+    } else {
+      utterance.lang = 'vi-VN';
+    }
+    
     utterance.rate = 1.0;
     window.speechSynthesis.speak(utterance);
   };
@@ -441,7 +450,7 @@ const SimplexVisualizer = () => {
                     <th key={i}><InlineMath math={col} /></th>
                   ))}
                   <th style={{ backgroundColor: 'rgba(56, 189, 248, 0.1)', borderLeft: '2px solid rgba(255,255,255,0.2)' }}>
-                    <InlineMath math="\theta \text{ (Tỉ lệ)}" />
+                    <InlineMath math="\theta" /> (Tỉ lệ)
                   </th>
                 </tr>
               </thead>
